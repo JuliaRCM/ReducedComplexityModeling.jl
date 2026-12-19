@@ -12,6 +12,16 @@ tags. It is named as a gap rather than reconstructed, because a changelog assemb
 fact loses exactly the reasoning that makes it worth keeping. The `[Unreleased]` section below
 holds the changes since the last release until that release is cut.
 
+## [Unreleased] — targeting 0.6.2
+
+### Changed
+
+- The package allows AbstractNeuralNetworks 0.11: `AbstractNeuralNetworks = "0.10"` becomes
+  `"0.10, 0.11"`. The breaking change of 0.11, `input_dimension` and `output_dimension` of a
+  `Chain`, touches no code of this package, which calls neither function. A package that needs
+  AbstractNeuralNetworks 0.11, such as one that imports the `TanhActivation` it exports from
+  0.11.1, can now resolve together with this package. The source of the package does not change.
+
 ## [0.6.1] — 2026-11-14
 
 ### Changed
