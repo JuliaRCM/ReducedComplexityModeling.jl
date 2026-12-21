@@ -12,6 +12,14 @@ tags. It is named as a gap rather than reconstructed, because a changelog assemb
 fact loses exactly the reasoning that makes it worth keeping. The `[Unreleased]` section below
 holds the changes since the last release until that release is cut.
 
+## [Unreleased]
+
+### Changed
+
+- The `core` test group runs `ExplicitImports.test_explicit_imports` in
+  `test/quality/explicit_imports.jl`, and `ExplicitImports` joins `test/Project.toml` with
+  `[compat] ExplicitImports = "1.15"`. The source of the package does not change.
+
 ## [0.6.2] — 2026-12-19
 
 ### Changed
