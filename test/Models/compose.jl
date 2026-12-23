@@ -6,16 +6,15 @@ using ReducedComplexityModeling
 using Test
 
 include("../helpers/eltypes.jl")
+include("../helpers/allocations.jl")
 
 # A full vector field that does not allocate, so that the allocations measured below are those of
 # the reduced vector field alone. It is nonlinear, so that its Jacobian depends on the state.
 full_v!(v, t, q, params) = (v .= params.a .* sin.(q) .- q; nothing)
 
-# A function barrier with concrete arguments, for the allocation assertion: the first call warms
-# the method and the second is measured.
+# A function barrier with concrete arguments that delegates to `min_allocated`.
 function allocations(f::F, du::D, t::TT, u::U, p::P) where {F, D, TT, U, P}
-    f(du, t, u, p)
-    @allocated f(du, t, u, p)
+    return min_allocated(f, du, t, u, p)
 end
 
 # A POD basis of `k` vectors for a full problem in `T` with `N` states, and the reduced problem of
