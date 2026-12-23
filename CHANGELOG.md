@@ -19,7 +19,7 @@ holds the changes since the last release until that release is cut.
 - **Test allocation checks take the minimum of five warm readings through `min_allocated`.**
   `test/helpers/allocations.jl` defines `min_allocated([n = 5,] f, args...; kw...)`, and
   `test/Models/compose.jl`, `test/TrainingData/TrainingData.jl` and
-  `test/data_loader/batch_index_set.jl` route all seven allocation assertions through it alongside
+  `test/data_loader/batch_index_set.jl` route all eight allocation assertions through it alongside
   unit tests for the helper. Tests only: no source file changes.
 - The `core` test group runs `ExplicitImports.test_explicit_imports` in
   `test/quality/explicit_imports.jl`, and `ExplicitImports` joins `test/Project.toml` with

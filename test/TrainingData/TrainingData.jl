@@ -241,4 +241,8 @@ end
     kwprobe = _AllocProbe(0, ())
     @test min_allocated(3, kwprobe, sink; extra = true) > 0
     @test kwprobe.calls == 4
+
+    kwprobe_default = _AllocProbe(0, ())
+    @test min_allocated(kwprobe_default, sink; extra = true) > 0
+    @test kwprobe_default.calls == 6
 end

@@ -24,8 +24,10 @@ end
 const allocations_250_batches = index_set_allocations(2000)
 const allocations_1000_batches = index_set_allocations(8000)
 
+# Positive control: the barrier reports an allocating call.
+@test min_allocated(collect, 1:16) > 0
+
 # Four times the minibatches. Linear growth puts the ratio at four; a quadratic index set puts it
 # at 12.25 here. The bound is wide enough for the fixed per-call cost and tight enough to fail on
 # quadratic growth.
-@test min_allocated(collect, 1:16) > 0
 @test allocations_1000_batches / allocations_250_batches < 6
