@@ -4,11 +4,12 @@ using Random
 using ReducedComplexityModeling
 using Test
 
+include("../helpers/allocations.jl")
+
 const RCM = ReducedComplexityModeling
 
-# A function barrier with concrete arguments, for the allocation assertion: the first call warms
-# the method and the second is measured.
-allocations(f::F, x::X) where {F, X} = (f(x); @allocated f(x))
+# A function barrier with concrete arguments that delegates to `min_allocated`.
+allocations(f::F, x::X) where {F, X} = min_allocated(f, x)
 
 # The Hamiltonian ODE q̇ = p, ṗ = −β²q, with H = (p² + β²q²)/2.
 hode_vectorfield!(v, t, q, p, params) = (v .= p)
@@ -203,4 +204,45 @@ intrinsic_only(td::RCM.TrainingData{<:RCM.IntrinsicSpace}) = :intrinsic
             end
         end
     end
+end
+
+@testset "min_allocated" begin
+    mutable struct _AllocProbe{N}
+        calls::Int
+        spike_calls::NTuple{N, Int}
+    end
+    function (p::_AllocProbe)(sink; extra::Bool = false)
+        p.calls += 1
+        if p.calls in p.spike_calls || extra
+            sink[] = Vector{Float64}(undef, 16)
+        end
+        return nothing
+    end
+
+    sink = Ref(Float64[])
+    @test min_allocated(collect, 1:16) > 0
+    @test min_allocated(3, collect, 1:16) > 0
+
+    rejected = _AllocProbe(0, (1,))
+    @test_throws r"^ArgumentError: min_allocated requires n >= 1" min_allocated(
+        0, rejected, sink)
+    @test_throws r"^ArgumentError: min_allocated requires n >= 1" min_allocated(
+        -1, rejected, sink)
+    @test rejected.calls == 0
+
+    warmup = _AllocProbe(0, (1,))
+    @test min_allocated(1, warmup, sink) == 0
+    @test warmup.calls == 2
+
+    spiked = _AllocProbe(0, (1, 2, 6))
+    @test min_allocated(spiked, sink) == 0
+    @test spiked.calls == 6
+
+    kwprobe = _AllocProbe(0, ())
+    @test min_allocated(3, kwprobe, sink; extra = true) > 0
+    @test kwprobe.calls == 4
+
+    kwprobe_default = _AllocProbe(0, ())
+    @test min_allocated(kwprobe_default, sink; extra = true) > 0
+    @test kwprobe_default.calls == 6
 end
