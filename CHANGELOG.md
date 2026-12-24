@@ -30,6 +30,12 @@ holds the changes since the last release until that release is cut.
   parameter, `TimeSeries{T}`, so they dispatch as before on each version. The source of the package
   does not change. The test environment still resolves GeometricSolutions 0.7, because no release
   of GeometricIntegrators or GeometricProblems that it allows accepts 0.8.
+- The test environment requires Aqua 0.8.18: `Aqua = "0.8.14"` becomes `"0.8.18"`. On Julia 1.12,
+  the persistent-tasks check of Aqua 0.8.14 reports a persistent task that does not exist when the
+  newest versions of the dependencies are not precompiled yet, which made the Downgrade job fail.
+  From 0.8.17 on, the check uses the dependency versions of the running test environment. The bound
+  is 0.8.18, because the check of 0.8.17 stops with an error at ChangesOfVariables, an optional
+  dependency of LogExpFunctions that is not installed. The source of the package does not change.
 
 ## [0.6.2] — 2026-12-19
 
