@@ -24,6 +24,12 @@ holds the changes since the last release until that release is cut.
 - The `core` test group runs `ExplicitImports.test_explicit_imports` in
   `test/quality/explicit_imports.jl`, and `ExplicitImports` joins `test/Project.toml` with
   `[compat] ExplicitImports = "1.15"`. The source of the package does not change.
+- The package allows GeometricSolutions 0.8: `GeometricSolutions = "0.6.6, 0.7"` becomes
+  `"0.6.6, 0.7, 0.8"`. In GeometricSolutions 0.8, `TimeSeries` loses the type parameter for its
+  number of steps. The `DataLoader` and `ParametricDataLoader` methods name only its first
+  parameter, `TimeSeries{T}`, so they dispatch as before on each version. The source of the package
+  does not change. The test environment still resolves GeometricSolutions 0.7, because no release
+  of GeometricIntegrators or GeometricProblems that it allows accepts 0.8.
 
 ## [0.6.2] — 2026-12-19
 
