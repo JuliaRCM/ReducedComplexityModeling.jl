@@ -12,10 +12,15 @@ tags. It is named as a gap rather than reconstructed, because a changelog assemb
 fact loses exactly the reasoning that makes it worth keeping. The `[Unreleased]` section below
 holds the changes since the last release until that release is cut.
 
-## [Unreleased]
+## [0.6.3] — 2026-12-26
 
 ### Changed
 
+- **The test and script environments allow GeometricProblems 0.11, and the test environment allows
+  GeometricIntegrators 0.22.** On Julia 1.13 the tests therefore resolve GeometricSolutions 0.8,
+  which no version of GeometricIntegrators or GeometricProblems that they allowed before accepts.
+  On Julia 1.12 they stay at GeometricProblems 0.10, GeometricIntegrators 0.19 and
+  GeometricSolutions 0.7. The source of the package does not change.
 - **Test allocation checks take the minimum of five warm readings through `min_allocated`.**
   `test/helpers/allocations.jl` defines `min_allocated([n = 5,] f, args...; kw...)`, and
   `test/Models/compose.jl`, `test/TrainingData/TrainingData.jl` and
@@ -28,8 +33,7 @@ holds the changes since the last release until that release is cut.
   `"0.6.6, 0.7, 0.8"`. In GeometricSolutions 0.8, `TimeSeries` loses the type parameter for its
   number of steps. The `DataLoader` and `ParametricDataLoader` methods name only its first
   parameter, `TimeSeries{T}`, so they dispatch as before on each version. The source of the package
-  does not change. The test environment still resolves GeometricSolutions 0.7, because no release
-  of GeometricIntegrators or GeometricProblems that it allows accepts 0.8.
+  does not change.
 - The test environment requires Aqua 0.8.18: `Aqua = "0.8.14"` becomes `"0.8.18"`. On Julia 1.12,
   the persistent-tasks check of Aqua 0.8.14 reports a persistent task that does not exist when the
   newest versions of the dependencies are not precompiled yet, which made the Downgrade job fail.
