@@ -6,7 +6,7 @@ ReducedComplexityModeling = "abb4722c-1d8e-48eb-a3bd-45b3116bfaba"
 
 [compat]
 CairoMakie = "0.15"
-GeometricProblems = "0.10"
+GeometricProblems = "0.10, 0.11"
 
 [sources]
 ReducedComplexityModeling = {path = ".."}
