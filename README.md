@@ -48,6 +48,14 @@ Pkg.add("ReducedComplexityModeling")
 
 ### Reduced-basis modeling with POD
 
+This example also uses `GeometricIntegrators` and `GeometricProblems`, which are not direct
+dependencies of `ReducedComplexityModeling`. Install them in the same environment first:
+
+```julia
+using Pkg
+Pkg.add(["GeometricIntegrators", "GeometricProblems"])
+```
+
 Integrate an ODE problem with `GeometricIntegrators`, extract its snapshot matrix, compute a POD
 basis, solve the reduced problem, and project the reduced trajectory back to the full state space:
 
@@ -101,8 +109,9 @@ API documentation is hosted at the
 - [GeometricEquations.jl](https://github.com/JuliaGNI/GeometricEquations.jl): `ODEProblem`
   definitions consumed and produced by `compose`.
 - [GeometricSolutions.jl](https://github.com/JuliaGNI/GeometricSolutions.jl): `GeometricSolution`
-  and `EnsembleSolution` trajectories consumed by `GeometricIntegratorData`, `TrainingData`,
-  `DataLoader`, and `ParametricDataLoader`.
+  trajectories consumed by `GeometricIntegratorData`, `DataLoader`, and `project`, and
+  `EnsembleSolution` trajectories consumed by `TrainingData`, `DataLoader`, and
+  `ParametricDataLoader`.
 - [GeometricMachineLearning.jl](https://github.com/JuliaGNI/GeometricMachineLearning.jl): neural
   network models and training routines consuming `DataLoader`, `ParametricDataLoader`, and `Batch`.
 
