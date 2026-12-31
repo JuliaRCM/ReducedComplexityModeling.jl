@@ -10,5 +10,4 @@ is a Julia package that attempts to glue together Model Order Reduction Routines
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and git
-hooks.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for git-hook setup and usage.
