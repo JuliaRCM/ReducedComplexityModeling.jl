@@ -37,10 +37,15 @@ file that also has unstaged changes, because the stages read files on disk. It r
   `julia --startup-file=no -e 'using Unicode; for f in ARGS; write(f, Unicode.normalize(read(f, String), :NFC)); end' -- <files>`
   (or run `julia --startup-file=no <path-to-ResearchHarness>/githooks/nfc.jl --apply <files>` from
   a clone of [michakraus/ResearchHarness](https://github.com/michakraus/ResearchHarness)).
-- **ast-grep** (stage 2.7), on staged `.jl` files, when `ast-grep` is on `PATH` and a
-  `sgconfig.yml` lies in the repository root or a directory above it (60 s limit): **blocks** on
-  `error`-severity hits on lines added by the commit, and is **advisory** on existing lines and on
-  `warning` or `hint` hits. Skipped when `ast-grep` or `sgconfig.yml` is absent.
+- **ast-grep** (stage 2.7), on staged `.jl` files, when `ast-grep` is on `PATH` and a trusted
+  configuration resolves outside the checkout (60 s limit): any nonempty
+  `RESEARCH_HARNESS_AST_GREP_CONFIG` overrides the parent-directory search and must be an
+  absolute path to an existing file (a relative or missing value skips the stage without
+  searching parent directories); when unset or empty, the hook searches parent directories
+  strictly above the checkout for `sgconfig.yml`. In both cases, a configuration whose resolved
+  path lies inside the checkout skips the stage rather than blocking the commit. **Blocks** on
+  `error`-severity hits on lines added by the commit, and is **advisory** on existing lines and
+  on `warning` or `hint` hits. Skipped when `ast-grep` or a trusted configuration is absent.
 - **Package load** (stage 3), when a `.jl` file is staged or deleted (600 s limit): **blocks** when
   `using ReducedComplexityModeling` fails in a fresh Julia process (such as on a syntax error or broken `include`).
 
